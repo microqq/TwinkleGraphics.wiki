@@ -11,6 +11,7 @@ Twinkle Shading 的内容基于 OpenGL 开发（或许后续还会考虑 OpenGL 
 ### 1.1 **第一个三角形**
 本章我们搭建 OpenGL 开发的基础环境，渲染第一个三角形。我们使用 GLFW[[2]][refid_1_1_2] 来创建显示窗口和渲染上下文（Render Context），Windows 平台可以直接下载 64 位或者 32 位二进制文件，如下图：
 
+![这里写图片描述](https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png)
 [<center>图 1.1.1 (截自 GLFW 官网)</center>](images/image1_1_1.png)
 
 
