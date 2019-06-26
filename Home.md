@@ -68,7 +68,7 @@ Twinkle Shading 的内容基于 OpenGL 开发（或许后续还会考虑 OpenGL 
 本章介绍搭建 OpenGL 开发的基础环境，渲染第一个三角形。本文使用 GLFW[[2]][refid_1_1_2] 来创建显示窗口和渲染上下文（Render Context），Windows 平台可以直接下载 64 位或者 32 位二进制文件，如下图：
 
 <div align=center>
-<img src="https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png" style="zoom:50%" />
+<img src="https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png" width=400 />
 <!-- ![这里写图片描述](https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png) -->
 <p align="center">图 1.1.1 (截自 GLFW 官网)</p>
 </div>
@@ -81,7 +81,7 @@ OpenGL 本身一个图形标准规范，不同的厂商针对不同的显卡会�
 
 GUI 方面则使用 Dear ImGui(ImGui-glfw)[[6]][refid_1_1_6]，拷贝相应文件放在 ThirdParty 目录下：
 <div align=center>
-<img src="images/image1_1_2.png" style="zoom:50%" />
+<img src="images/image1_1_2.png" width=200 />
 <!-- ![这里写图片描述](https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png) -->
 <p align="center">图 1.1.2 </p>
 </div>
@@ -117,7 +117,7 @@ endif()
 * 第一个三角形
 
 <div align=center>
-<img src="images/image1_1_3.png" style="zoom:50%" />
+<img src="images/image1_1_3.png" width=200 />
 <!-- ![这里写图片描述](https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png) -->
 <p align="center">图 1.1.3 </p>
 </div>
@@ -270,7 +270,7 @@ void TriangleView::RenderImpl()
 
 第一个三角形绘制如图：
 <div align=center>
-<img src="images/image1_1_4.png" style="zoom:50%" />
+<img src="images/image1_1_4.png" width=400 />
 <!-- ![这里写图片描述](https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png) -->
 <p align="center">图 1.1.4 </p>
 </div>
