@@ -338,13 +338,28 @@ void TriangleView::RenderImpl()
 
 #### 1.3.7 **生成法线贴图**
 
-### 1.4 **抗锯齿**
+### 1.4 **Anti Aliasing**
 
-#### 1.4.1 **硬件抗锯齿**
-MSAA、SSAA 等。
+#### 1.4.1 **什么是 Aliasing**
 
-#### 1.4.2 **软件抗锯齿**（全屏或局部）
-一些已知比较实用的 PostAA 方法以及虚幻引擎和 Unity 等使用的抗锯齿方法。
+#### 1.4.2 **Anti Aliasing的方法**
+
+### 参考文档
+[refid_1_4_1]: https://www.beyond3d.com/content/articles/122/3
+[[1]. Diving Into Anti-Aliasing - www.beyond3d.com][refid_1_4_1]
+
+[refid_1_4_2]: https://thewiredshopper.com/anti-aliasing-explained/
+[[2]. What is Anti-Aliasing - thewiredshopper.com][refid_1_4_2]
+
+[refid_1_4_3]: https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
+[[3]. Nyquist–Shannon sampling theorem - Wiki][refid_1_4_3]
+
+[refid_1_4_4]: https://en.wikipedia.org/wiki/Aliasing
+[[4]. Aliasing - Wiki][refid_1_4_4]
+
+[refid_1_4_5]: https://en.wikipedia.org/wiki/Anti-aliasing
+[[5]. Anti-Aliasing - Wiki][refid_1_4_5]
+
 
 ### 1.5 **实时透明渲染**（可参考：https://zhuanlan.zhihu.com/p/49164063 及引文）
 
