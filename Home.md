@@ -67,7 +67,7 @@ Twinkle Shading 的内容基于 OpenGL 开发（或许后续还会考虑 OpenGL 
 
 * 搭建环境
 
-本章介绍搭建 OpenGL 开发的基础环境，渲染第一个三角形。本文使用 GLFW[[2]][refid_1_1_2] 来创建显示窗口和渲染上下文（Render Context），Windows 平台可以直接下载 64 位或者 32 位二进制文件，如下图：
+本章介绍搭建 OpenGL 开发的基础环境，渲染第一个三角形。本文使用 GLFW<sup>[[2]][refid_1_1_2]</sup> 来创建显示窗口和渲染上下文（Render Context），Windows 平台可以直接下载 64 位或者 32 位二进制文件，如下图：
 
 <div align=center>
 <img src="https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png" width=400 />
@@ -75,13 +75,13 @@ Twinkle Shading 的内容基于 OpenGL 开发（或许后续还会考虑 OpenGL 
 <p align="center">图 1.1.1 (截自 GLFW 官网)</p>
 </div>
 
-Linux 平台需要编译 GLFW 源代码，编译过程可参考[[3]][refid_1_1_3]。
+Linux 平台需要编译 GLFW 源代码，编译过程可参考<sup>[[3]][refid_1_1_3]</sup>。
 
-OpenGL 本身一个图形标准规范，不同的厂商针对不同的显卡会有不同的实现，因此我们还需要一个跨平台的 C++ 扩展加载库 GLEW[[4]][refid_1_1_4]，它可以快速有效的确定目标平台 OpenGL 扩展。 同样，与使用 GLFW 类似，Windows 平台可以下载 64 或 32 位二进制安装文件，Linux 平台需自行编译。
+OpenGL 本身一个图形标准规范，不同的厂商针对不同的显卡会有不同的实现，因此我们还需要一个跨平台的 C++ 扩展加载库 GLEW<sup>[[4]][refid_1_1_4]</sup>，它可以快速有效的确定目标平台 OpenGL 扩展。 同样，与使用 GLFW 类似，Windows 平台可以下载 64 或 32 位二进制安装文件，Linux 平台需自行编译。
 
-数学库使用 GLM[[5]][refid_1_1_5]。
+数学库使用 GLM<sup>[[5]][refid_1_1_5]</sup>。
 
-GUI 方面则使用 Dear ImGui(ImGui-glfw)[[6]][refid_1_1_6]，拷贝相应文件放在 ThirdParty 目录下：
+GUI 方面则使用 Dear ImGui(ImGui-glfw)<sup>[[6]][refid_1_1_6]</sup>，拷贝相应文件放在 ThirdParty 目录下：
 <div align=center>
 <img src="images/image1_1_2.png" width=200 />
 <!-- ![这里写图片描述](https://raw.githubusercontent.com/wiki/microqq/TwinkleGraphics/images/image1_1_1.png) -->
@@ -343,26 +343,51 @@ void TriangleView::RenderImpl()
 ### 1.4 **Anti-Aliasing**
 
 #### 1.4.1 **什么是 Aliasing**
-在了解 Anti-Aliasing 之前，我们先弄明白 Aliasing 是什么？某些文章把 Anti-Aliasing 翻译成抗锯齿，这不够准确。Aliasing 的准确翻译是“混叠”。那么，什么是“混叠”呢？ 
+在了解 Anti-Aliasing 之前，先弄明白 Aliasing 是什么？毕竟我是各种学科的吊车尾，以为 Anti-Aliasing 就是抗锯齿，慢慢学到一些皮毛，发现这或许不够准确，不是还有 “Jagged” 吗，为什么不是 Anti-Jagged（有这种疑问，我应该吃土）。锯齿状（Jagged）是 Aliasing Artifact 的一种表现形式（这里可以把 Artifact 理解为“不自然的现象”），锯齿状的图形动起来的时候看起来就像蠕动的小爬虫（爬行边缘 ——“the crawlies”[<sup>[7]</sup>](#refer-anchor-7)）。《Real-Time Rendering 4th Editon》[<sup>[7]</sup>](#refer-anchor-7)第五章还例举了另外两种 Aliasing Artifact 表现，包括高光闪烁和纹理映射时棋盘纹理缩小所引起的不自然的视觉现象。Aliasing 的准确翻译是“混叠”或者“走样”，Anti-Aliasing 称为“消除混叠”或者“反走样”。那么，什么是“走样”呢？ 
 
-#### 1.4.2 **Anti-Aliasing的方法**
+先看看维基百科[<sup>[4]</sup>](#refer-anchor-4)关于走样的解释：在信号处理以及相关学科中，走样指的是经过采样后不同信号无法区分，或者重建采样信号得到的结果与原始信号不同而产生的失真和不自然现象。时域信号采样可能发生走样(temporal aliasing)，比如对声音信号采样。同样，空域信号采样也可能发生走样(spatial aliasing)，比如对二维图像采样。
+
+走样的根本原因是采样不足，根据香农采样定理，对一定带宽范围内的原始信号以两倍或以上的频率采样，可以以采样信号重建原始信号。[<sup>[9]</sup>](#refer-anchor-9)如果把三维场景看成是大量的模拟信号，渲染可以看成是对该模拟信号的采样和重建的过程。以点采样方式渲染的三维场景实际上没有带宽限制[<sup>[7]</sup>](#refer-anchor-7)（三角形边缘、阴影边界以及其他情形可能产生不连续变化的信号，从而导致无穷大信号频率），而根据香农采样定理，要重建原始信号则必须有带限（相邻样本之间必须足够平滑），因此渲染三维场景不可能完全避免走样，只能在一定程度上减轻走样现象。
+
+#### 1.4.2 **Anti-Aliasing 的方法**
 
 ### 参考文档
-[refid_1_4_1]: https://www.beyond3d.com/content/articles/122/3
-[[1]. Diving Into Anti-Aliasing - www.beyond3d.com][refid_1_4_1]
 
-[refid_1_4_2]: https://thewiredshopper.com/anti-aliasing-explained/
-[[2]. What is Anti-Aliasing - thewiredshopper.com][refid_1_4_2]
+<div id="refer-anchor-1"></div>
 
-[refid_1_4_3]: https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
-[[3]. Nyquist–Shannon sampling theorem - Wiki][refid_1_4_3]
+[1] [Diving Into Anti-Aliasing](https://www.beyond3d.com/content/articles/122/3)
 
-[refid_1_4_4]: https://en.wikipedia.org/wiki/Aliasing
-[[4]. Aliasing - Wiki][refid_1_4_4]
+<div id="refer-anchor-2"></div>
 
-[refid_1_4_5]: https://en.wikipedia.org/wiki/Anti-aliasing
-[[5]. Anti-Aliasing - Wiki][refid_1_4_5]
+[2] [What is Anti-Aliasing](https://thewiredshopper.com/anti-aliasing-explained/)
 
+<div id="refer-anchor-3"></div>
+
+[3] [Nyquist–Shannon sampling theorem - Wiki](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem)
+
+<div id="refer-anchor-4"></div>
+
+[4] [Aliasing - Wiki](https://en.wikipedia.org/wiki/Aliasing)
+
+<div id="refer-anchor-5"></div>
+
+[5] [Anti-Aliasing - Wiki](https://en.wikipedia.org/wiki/Anti-aliasing)
+
+<div id="refer-anchor-6"></div>
+
+[6] [Fast Prefiltered Lines - GPU Gems2. Chapter 22](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-22-fast-prefiltered-lines)
+
+<div id="refer-anchor-7"></div>
+
+[7] Real-Time Rendering 4th Edition - Chapter 5
+
+<div id="refer-anchor-8"></div>
+
+[8] [采用棋盘渲染在英特尔集成显卡上进行实时升级 - Intel](https://software.intel.com/zh-cn/articles/checkerboard-rendering-for-real-time-upscaling-on-intel-integrated-graphics)
+
+<div id="refer-anchor-9"></div>
+
+[9] [反走样技术一：几何反走样](https://zhuanlan.zhihu.com/p/28800047)
 
 ### 1.5 **实时透明渲染**（可参考：https://zhuanlan.zhihu.com/p/49164063 及引文）
 
