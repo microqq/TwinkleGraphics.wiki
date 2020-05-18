@@ -389,6 +389,14 @@ void TriangleView::RenderImpl()
 
 [9] [反走样技术一：几何反走样](https://zhuanlan.zhihu.com/p/28800047)
 
+<div id="refer-anchor-10"></div>
+
+[10] [采样定理 - Wiki](https://zh.wikipedia.org/wiki/%E9%87%87%E6%A0%B7%E5%AE%9A%E7%90%86)
+
+<div id="refer-anchor-11"></div>
+
+[11] [Sampling theorem in theory](http://webdemo.inue.uni-stuttgart.de/webdemos/02_lectures/uebertragungstechnik_1/sampling_theorem/index.php?id=1)
+
 ### 1.5 **实时透明渲染**（可参考：https://zhuanlan.zhihu.com/p/49164063 及引文）
 
 #### 1.5.1 **Alpha Blend**
