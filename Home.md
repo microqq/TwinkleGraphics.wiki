@@ -349,7 +349,11 @@ void TriangleView::RenderImpl()
 
 走样的根本原因是采样不足，根据香农采样定理，对一定带宽范围内的原始信号以两倍或以上的频率采样，可以以采样信号重建原始信号。[<sup>[9]</sup>](#refer-anchor-9)如果把三维场景看成是大量的模拟信号，渲染可以看成是对该模拟信号的采样和重建的过程。以点采样方式渲染的三维场景实际上没有带宽限制[<sup>[7]</sup>](#refer-anchor-7)（三角形边缘、阴影边界以及其他情形可能产生不连续变化的信号，从而导致无穷大信号频率），而根据香农采样定理，要重建原始信号则必须有带限（相邻样本之间必须足够平滑），因此渲染三维场景不可能完全避免走样，只能在一定程度上减轻走样现象。
 
+在深入理解各种反走样方法之前，先了解一下图形渲染过程中的走样分类，参考文章[<sup>[1]</sup>](#refer-anchor-1)将走样现象分为几何走样、透明度走样、纹理走样以及着色走样。文章[<sup>[9]</sup>](#refer-anchor-9)则将走样现象分为几何走样和着色走样。<font color=#A52A2A>**透明度走样**</font>往往发生在部分透明图元的纹理映射过程中，纹理本身是固定的像素网格，渲染时需要对渲染图像每个像素所映射的纹理位置进行采样，并且判定每一个纹理采样位置是否透明，它实际上也是几何走样的一种。<font color=#A52A2A>**几何走样**</font>通常发生在图元与像素部分相交时，渲染时并未将部分覆盖计算在内。
+
 #### 1.4.2 **Anti-Aliasing 的方法**
+
+
 
 ### 参考文档
 
@@ -396,6 +400,50 @@ void TriangleView::RenderImpl()
 <div id="refer-anchor-11"></div>
 
 [11] [Sampling theorem in theory](http://webdemo.inue.uni-stuttgart.de/webdemos/02_lectures/uebertragungstechnik_1/sampling_theorem/index.php?id=1)
+
+<div id="refer-anchor-12"></div>
+
+[12] [Sampling - www.csie.ntu.edu.tw](https://www.csie.ntu.edu.tw/~cyy/courses/rendering/15fall/lectures/handouts/chap07_sampling_4up.pdf)
+
+<div id="refer-anchor-13"></div>
+
+[13] [FXAA Demo](http://www.geeks3d.com/20110405/fxaa-fast-approximate-anti-aliasing-demo-glsl-opengl-test-radeon-geforce/)
+
+<div id="refer-anchor-14"></div>
+
+[14] [深入剖析MSAA-知乎](https://zhuanlan.zhihu.com/p/32823370)
+
+<div id="refer-anchor-15"></div>
+
+[15] [APPLYING SAMPLING THEORY TO REAL-TIME GRAPHICS](https://mynameismjp.wordpress.com/2012/10/21/applying-sampling-theory-to-real-time-graphics/)
+
+<div id="refer-anchor-16"></div>
+
+[16] [A QUICK OVERVIEW OF MSAA](https://mynameismjp.wordpress.com/2012/10/24/msaa-overview/)
+
+<div id="refer-anchor-17"></div>
+
+[17] [EXPERIMENTING WITH RECONSTRUCTION FILTERS FOR MSAA RESOLVE](https://mynameismjp.wordpress.com/2012/10/28/msaa-resolve-filters/)
+
+<div id="refer-anchor-18"></div>
+
+[18] [Anti-aliased Alpha Test: The Esoteric Alpha To Coverage](https://medium.com/@bgolus/anti-aliased-alpha-test-the-esoteric-alpha-to-coverage-8b177335ae4f)
+
+<div id="refer-anchor-19"></div>
+
+[19] [How to Resolve an MSAA DepthBuffer](https://wickedengine.net/2016/11/13/how-to-resolve-an-msaa-depthbuffer/)
+
+<div id="refer-anchor-20"></div>
+
+[20] [Super-sampling Anti-aliasing Analyzed](https://www.beyond3d.com/content/articles/37/1)
+
+<div id="refer-anchor-21"></div>
+
+[21] [走样与反走样二](https://zhuanlan.zhihu.com/p/33444429)
+
+<div id="refer-anchor-22"></div>
+
+[22] [Multisample_anti-aliasing-Wiki](https://en.wikipedia.org/wiki/Multisample_anti-aliasing)
 
 ### 1.5 **实时透明渲染**（可参考：https://zhuanlan.zhihu.com/p/49164063 及引文）
 
