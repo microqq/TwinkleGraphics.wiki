@@ -1,4 +1,3 @@
-
 * [<strong>Twinkle Graphics</strong>](#twinkle-graphics)
   * [1\. <strong>Twinkle Shading</strong>](#1-twinkle-shading)
     * [1\.1 <strong>第一个三角形</strong>](#11-%E7%AC%AC%E4%B8%80%E4%B8%AA%E4%B8%89%E8%A7%92%E5%BD%A2)
@@ -22,9 +21,9 @@
       * [1\.3\.5 <strong>程序纹理生成</strong>](#135-%E7%A8%8B%E5%BA%8F%E7%BA%B9%E7%90%86%E7%94%9F%E6%88%90)
       * [1\.3\.6 <strong>纹理空间</strong>](#136-%E7%BA%B9%E7%90%86%E7%A9%BA%E9%97%B4)
       * [1\.3\.7 <strong>生成法线贴图</strong>](#137-%E7%94%9F%E6%88%90%E6%B3%95%E7%BA%BF%E8%B4%B4%E5%9B%BE)
-    * [1\.4 <strong>Anti Aliasing</strong>](#14-anti-aliasing)
+    * [1\.4 <strong>Anti\-Aliasing</strong>](#14-anti-aliasing)
       * [1\.4\.1 <strong>什么是 Aliasing</strong>](#141-%E4%BB%80%E4%B9%88%E6%98%AF-aliasing)
-      * [1\.4\.2 <strong>Anti Aliasing的方法</strong>](#142-anti-aliasing%E7%9A%84%E6%96%B9%E6%B3%95)
+      * [1\.4\.2 <strong>Anti\-Aliasing 的方法</strong>](#142-anti-aliasing-%E7%9A%84%E6%96%B9%E6%B3%95)
     * [参考文档](#%E5%8F%82%E8%80%83%E6%96%87%E6%A1%A3-2)
     * [1\.5 <strong>实时透明渲染</strong>（可参考：<a href="https://zhuanlan\.zhihu\.com/p/49164063" rel="nofollow">https://zhuanlan\.zhihu\.com/p/49164063</a> 及引文）](#15-%E5%AE%9E%E6%97%B6%E9%80%8F%E6%98%8E%E6%B8%B2%E6%9F%93%E5%8F%AF%E5%8F%82%E8%80%83httpszhuanlanzhihucomp49164063-%E5%8F%8A%E5%BC%95%E6%96%87)
       * [1\.5\.1 <strong>Alpha Blend</strong>](#151-alpha-blend)
@@ -54,7 +53,6 @@
     * [1\.14 <strong>风格化渲染</strong>](#114-%E9%A3%8E%E6%A0%BC%E5%8C%96%E6%B8%B2%E6%9F%93)
   * [2\. <strong>Twinkle RayTracing</strong>](#2-twinkle-raytracing)
   * [3\. <strong>编译、链接</strong>](#3-%E7%BC%96%E8%AF%91%E9%93%BE%E6%8E%A5)
-
 
 # **Twinkle Graphics**
 Twinkle Graphics 的目的是将学习中的计算机图形学知识做一个系统性的总结，本文表述不正确的欢迎指正，本文每一章会详列所有参考文档，若引述不当，也请指正！
@@ -352,6 +350,11 @@ void TriangleView::RenderImpl()
 接下来，深入理解各种反走样方法之前，先了解一下图形渲染过程中的走样分类，参考文章[<sup>[1]</sup>](#refer-anchor-1)将走样现象分为几何走样、透明度走样、纹理走样以及着色走样。文章[<sup>[9]</sup>](#refer-anchor-9)则将走样现象分为几何走样和着色走样。<font color=#A52A2A fontsize=6>**透明度走样**</font>往往发生在部分透明图元的纹理映射过程中，纹理本身是固定的像素网格，渲染时需要对渲染图像每个像素所映射的纹理位置进行采样，并且判定每一个纹理采样位置是否透明，它实际上也是几何走样的一种。<font color=#A52A2A fontsize=6>**几何走样**</font>通常发生在图元与像素部分相交时，渲染时并未将部分覆盖计算在内。<font color=#A52A2A fontsize=6>**纹理走样**</font>，纹理过滤主要分为两类：放大过滤和缩小过滤(Magnification and Minification)，前面说了，纹理是固定的像素网格，那么放大时一个纹素映射到多个像素位置，重建过滤器(reconstruction filter)通过插值填补像素空白区域[<sup>[23]</sup>](#refer-anchor-23)，缩小时多个纹素映射到同一个像素位置，纹理原始信号频率高于纹理填充像素区域的采样频率[<sup>[23]</sup>](#refer-anchor-23)，导致信息过量，混淆不清。简单来说，纹理过滤描述了纹理如何在不同形状、大小、角度和尺度条件下下应用，不同的过滤算法会使贴图呈现不同程度的模糊、细节、空域走样以及时域走样[<sup>[23]</sup>](#refer-anchor-23)。实际上，不论放大还是缩小，渲染的结果都是希望能够尽可能的保留“细节”，放大和缩小的“细节”的表述有所不同，放大过滤其实是为了尽可能还原保留纹理局部细节特征，只需对纹素及其周边纹素采样即可，当然，随着放大倍数不断增加，贴图局部细节会变得模糊，这是因为纹理本身也是离散的采样信号；而对于缩小，渲染的结果最终呈现在显示器上的，是给人看的，可以把光栅显示器看成是一堆可发光的离散点组成的像素网格，图元缩小意味着所覆盖的像素数量减少，这样便不可能保留所有的纹理局部细节特征，并且随着缩小倍数增加，只会丢失更多的局部细节特征，因此，缩小过滤其实是为了尽可能保留纹理的全局特征，需要采样更多的纹素混合以确定像素的颜色(Mipmapping 技术可以避免这种情况，它通过预过滤纹理并以不同分辨率大小逐层次存储起来)，举个不恰当的例子，在很远处看到一个人，可能是个程序猿，穿着条纹衫，但是条纹衫上有多少条纹却看不清。<font color=#A52A2A fontsize=6>**着色走样**</font>是指着色程序在计算像素颜色时导致的走样[<sup>[1]</sup>](#refer-anchor-1)，如高光闪烁就是这类走样现象。
 
 #### 1.4.2 **Anti-Aliasing 的方法**
+反走样方法分类依然参照文章[<sup>[1]</sup>](#refer-anchor-1)，分别是基于采样反走样技术和基于分析反走样技术。前文提到，走样的根本原因是由于采样不足，因此
+
+<font color=#A52A2A fontsize=6>**MSAA**</font>，MSAA的翻译过过来就是多重采样抗锯齿。
+
+<font color=#A52A2A fontsize=6>**MLAA**</font>，
 
 
 
