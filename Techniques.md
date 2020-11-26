@@ -356,7 +356,7 @@ PS：关于采样定理与重建过滤，再推荐两本书，分别是 Allen B.
 
 <font color=#A52A2A fontsize=6>**基于采样的反走样技术**</font>，前文提到，走样的根本原因是由于采样不足，
 
-<font color=#A52A2A fontsize=6>**MSAA**</font>，MSAA的翻译过过来就是多重采样抗锯齿。
+<font color=#A52A2A fontsize=6>**MSAA**</font>，MSAA即多重采样反走样。
 
 <font color=#A52A2A fontsize=6>**MLAA**</font>，
 
